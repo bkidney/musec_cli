@@ -1,0 +1,264 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <link rel="stylesheet" type="text/css" href="style/highlightjs.css" />
+    <link rel="stylesheet" type="text/css" href="style/remarkjs.css" />
+    <link rel="stylesheet" type="text/css" href="style/custom.css" />
+    
+    </style>"
+
+    <style>
+      @page {
+        size: 1210px 681px;
+        margin: 0;
+      }
+
+      @media print {
+        .remark-slide-scaler {
+          width: 100% !important;
+          height: 100% !important;
+          transform: scale(1) !important;
+          top: 0 !important;
+          left: 0 !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <textarea id="source" class="hide-remark-source">
+class: big, middle
+
+# Memorial University Security Group
+## May 7th, 2026 
+
+.title[
+  .title[Intro to Modern CLI]
+  
+]
+
+.footer[]
+
+---
+
+# Why NOT the CLI?
+
+- Steeper Learning Curve
+  - You cannot "just find it"
+- Error-Prone if not careful (think `rm -Rf /`)
+- Inconsistent Interfaces 
+  - Linux vs. BSD vs. Mac vs. Windows
+- Accessibility Challenges
+
+---
+class: long-list
+
+# Why the CLI?
+      
+
+- Speed and efficiency
+  - https://adamdrake.com/command-line-tools-can-be-235x-faster-than-your-hadoop-cluster.html!
+  - [[Screenshot 2026-05-06 at 5.55.58 PM.png]]
+- Automation / Scripting
+- Precision / Control
+  - Easy to reproduce exact results
+
+---
+
+# Why the CLI?
+
+- Remote Management
+- Efficient resource usage
+- Versioning / Documentable
+  - DevOps and IaC
+
+---
+
+# Aside: The Unix Philisophy
+	
+- Do one thing well!
+- Allows use to combine commands using pipes
+
+```shell
+$  cat logs.txt | grep ERROR | sort | uniq -c
+```
+
+---
+class: long-table
+
+# Choosing a Shell
+
+|Feature|Bash|Zsh|Fish|
+|---|---|---|---|
+|Linux default|✅ Yes|❌ No|❌ No|
+|MacOS default|❌ (was)|✅ Yes|❌ No|
+|FreeBSD default|❌ No|✅ Yes|❌ No|
+|POSIX compatibility|✅ Full|⚠️ Mostly|❌ No|
+|Auto-completion|Basic|Advanced|Excellent (out of box)|
+|Syntax highlighting|❌ No|⚠️ Plugin|✅ Built-in|
+|Config complexity|Low|Medium|Low|
+|Plugin ecosystem|Small|Huge (Oh My Zsh)|Growing|
+
+---
+
+# Modern Alternatives
+
+- `ls` -> `eza`
+- `cat` -> `bat`
+- `find` -> `fd`
+- `cd` -> `zoxide`
+- Use aliases to make these default
+
+---
+
+# eza
+
+- Moderm replacement for `ls` 
+- Feature highlights
+  - Rich semantic based colours 
+  - Git integration
+  - Tree view
+  - Rich file metadata
+
+---
+
+# eza Demo
+
+
+
+---
+
+# bat
+
+- `cat` with wings
+- Feature highlights
+  - Syntax highlighting
+  - Line numbering
+  - Git integration
+  - Building in paging (`less` style)
+
+---
+
+# bat Demo
+
+
+---
+
+# fd
+
+- Faster replacement for `find`
+- Feature highlights
+  - Faster
+  - Removal of `-name` Syntax
+  - Syntax highlighting
+  - `fd` is 50% shorter than `find` :)
+
+---
+
+# fd Demo
+
+
+---
+
+# zoxide
+
+- `cd` that learns from you
+- DEMO HERE
+
+---
+
+# Other Useful Utilities
+
+- `lazygit` - git TUI
+- `yazi` - TUI File Explorer
+- `delta` - Diff Tool
+- `fzf` - Fuzzy Finder
+
+---
+
+# lazygit Demo
+
+
+---
+
+# yazi Demo
+
+
+---
+
+# delta Demo
+
+
+
+---
+
+# fzf Demo
+
+
+
+---
+
+# Dotfiles
+
+- Most of your CLI config (and some GUI) is handle in dotfiles
+  - Hidden files that start with a `.`
+  - Mostly in `~` or `~/.config`
+- You can version control these
+  - And copy them across machines for a consistent experience
+
+---
+
+# Dotfiles
+
+- Many tools
+  - Bare Git Repo
+  - chezmoi
+  - yadm
+  - GNU Stow
+- See [dotfiles.github.io](dotfiles.github.io)
+
+---
+
+# My Dotfiles
+
+- Find them at [github.com/bkidney/dotfiles](https://github.com/bkidney/dotfiles)
+- I use GNU Stow
+- Each program has a separate directory (or module)
+  - This allows me to selectively install on different machines
+
+```shell
+# Install nvim and yazi configs
+$ stow nvim yazi
+```
+
+---
+class: big, middle
+
+Questions?
+    </textarea>
+
+    <script src="js/remark.min.js"></script>
+    <script src="js/jquery-1.11.0.min.js"></script>
+
+    <script type="text/javascript">
+      var hljs = remark.highlighter.engine;
+    </script>
+
+    <script src="js/remark/terminal.language.js"></script>
+
+    <script type="text/javascript">
+      var slideshow = remark.create({
+        highlightStyle: "gruvbox-dark",
+        countIncrementalSlides: false,
+        ratio: "16:9",
+      });
+
+      $("code.terminal span.hljs-ansi").replaceWith(function (i, x) {
+        return x.replace(/&lt;(\/?(\w+).*?)&gt;/g, "<$1>");
+      });
+    </script>
+  </body>
+</html>
